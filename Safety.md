@@ -1,0 +1,9 @@
+- The bytes of the destination file are the same as the bytes of the source file. The only exception is subtitles that jellybot converts.
+- jellybot copies a file to a temporary file first. Then jellybot reads the copy again and compares the SHA-256 hashes. If the hashes are the same, jellybot renames the copy to its destination name.
+- A move is a rename. If the destination is on a different filesystem, jellybot copies the file as above. jellybot removes the source file only after the copy is at its destination.
+- jellybot copies or moves a DVD as one unit. The files of the DVD go to a temporary folder next to the destination. When all the files are in this folder, jellybot renames the folder to its destination name. If a step fails, all the files of the DVD stay in the source folder.
+- ffmpeg writes the SubRip subtitles to a temporary file. jellybot then renames the file to its destination name. In move mode, jellybot removes the `.txt` file only after the rename. If ffmpeg shows an error, jellybot keeps the `.txt` file.
+- jellybot does not overwrite files. If a different file is at the destination, the row shows a conflict.
+- jellybot does not change the contents of files. It does not write tags.
+- `jellybot plan` does not change files. `jellybot tui` does not change files until you apply the plan and press `y`.
+- If you press `ctrl+c` during the apply step, jellybot stops after the current file.
