@@ -1,8 +1,8 @@
 ## Commands
 
 ```
-jellybot tui  SOURCE DESTINATION   # show the plan, then apply it with the "a" key
-jellybot plan SOURCE DESTINATION   # print the plan and change nothing
+jellybot tui  SOURCE DESTINATION # show the plan, then apply it with the "a" key
+jellybot plan SOURCE DESTINATION # print the plan and change nothing
 ```
 
 `jellybot tui` shows the plan in two panes (see [The TUI](The-TUI)). It does not change files until you press `a` and then `y`. `jellybot plan` prints the plan and does not change files.
